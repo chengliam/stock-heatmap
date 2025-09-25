@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HeatMapController {
   @GetMapping("/stockmap")
   public String getStockMap(Model model) {
-    return "stockmap";
+    return "stockmap"; // html
   }
   @GetMapping("/ohlc")
   public String getOHLC(Model model) {
-    return "ohlc";
+    return "ohlc"; // html
   }
 }

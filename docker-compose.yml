@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: admin1234
-      POSTGRES_DB: bootcamp_2504
+      POSTGRES_DB: final_project_db
       PGDATA: /var/lib/postgresql/data/pgdata15
     networks:
       - bootcamp-network
