@@ -1,5 +1,9 @@
-FROM openjdk:21
+FROM eclipse-temurin:21-jre-alpine
+
 LABEL maintainer="itsupport@gmail.com"
-ADD target/project-heatmap-ui-0.0.1-SNAPSHOT.jar project-heatmap-ui-0.0.1-SNAPSHOT.jar
-ENTRYPOINT ["java", "-jar", "project-heatmap-ui-0.0.1-SNAPSHOT.jar"]
+
+ADD target/project-heatmap-ui-0.0.1-SNAPSHOT.jar app.jar
+
 EXPOSE 8092
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,18 +1,48 @@
+# server:
+#   port: 8091
+
+# spring:
+#   datasource:
+#     driverClassName: "org.postgresql.Driver"
+#     url: "jdbc:postgresql://postgres-container:5432/final_project_db" # docker development
+#     # url: "jdbc:postgresql://localhost:5432/bootcamp_2504" # docker development
+#     username: "postgres"
+#     password: "admin1234"
+#   jpa:
+#     show-sql: false
+#     hibernate.ddl-auto: update
+#   data:
+#     redis:
+#       host: redis-container
+#       # host: localhost
+#       port: 6379
+
+
 server:
   port: 8091
 
 spring:
   datasource:
     driverClassName: "org.postgresql.Driver"
-    url: "jdbc:postgresql://postgres-container:5432/final_project_db" # docker development
-    # url: "jdbc:postgresql://localhost:5432/bootcamp_2504" # docker development
+    # 本地本機測試：必須連線到對外映射的 5532 端口，主機填 localhost
+    url: "jdbc:postgresql://localhost:5532/final_project_db"
+    # url: "jdbc:postgresql://postgres-container:5432/final_project_db" # 未來整包打包進 Docker 時才用這行
     username: "postgres"
     password: "admin1234"
   jpa:
-    show-sql: false
-    hibernate.ddl-auto: update
+    show-sql: true # 👈 建議先開啟，這樣我們才能在 iTerm 看到它有沒有成功去資料庫撈股票數據
+    hibernate:
+      ddl-auto: update
   data:
     redis:
-      host: redis-container
-      # host: localhost
-      port: 6379
+      # 本地本機測試：必須連線到對外映射的 6479 端口，主機填 localhost
+      host: localhost
+      port: 6479
+      # host: redis-container # 未來整包打包進 Docker 時才用這行
+      # port: 6379
+
+# 💡 差點漏掉這個！根據你的目錄樹，你的專案一定有呼叫 data-provider，
+# 記得在最下方補上中台的本地網址，否則定時任務（Scheduler）會不知道去哪裡抓即時報價
+data-provider:
+  api:
+    base-url: "http://localhost:8090"

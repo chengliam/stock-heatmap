@@ -1,2 +1,19 @@
+# server:
+#   port: 8092
+
+# google version as below
 server:
   port: 8092
+
+spring:
+  application:
+    name: project-heatmap-ui
+  
+  # 關閉不必要的資料庫自動配置（因為前端模組不直接連 DB）
+  autoconfigure:
+    exclude: 
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+# 💡 關鍵配置：告訴前端去哪裡抓取熱力圖數據
+stock-data-service:
+  url: "http://localhost:8091" # 本地本機測試：指向後端核心的 8091 端口

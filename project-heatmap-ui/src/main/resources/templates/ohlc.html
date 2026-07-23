@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html>
 
 <head>
@@ -14,4 +14,32 @@
   <script th:src="@{/js/ohlc.js}"></script>
 </body>
 
+</html> -->
+
+<!-- google version as below -->
+
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Detail - K線圖</title>
+  
+  <!-- ⚡ 結構優化：將 Plotly 繪圖引擎提早到 head 載入，確保 JS 呼叫時完全就緒 -->
+  <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+  
+  <!-- 引入你原有的專案 CSS 樣式 -->
+  <link rel="stylesheet" th:href="@{/css/ohlc.css}">
+</head>
+
+<body>
+  <!-- 📊 頂部公司基本面資訊 Banner 容器 -->
+  <div id="banner"></div>
+  
+  <!-- 📈 核心 K 線圖與成交量圖表容器 -->
+  <div id="candlestick-chart"></div>
+
+  <!-- ⚙️ 引入你剛剛修復完成、具備雙請求容錯機制的最新版 ohlc.js -->
+  <script th:src="@{/js/ohlc.js}"></script>
+</body>
 </html>

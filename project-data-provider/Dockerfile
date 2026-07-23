@@ -1,5 +1,10 @@
-FROM openjdk:21
+FROM eclipse-temurin:21-jre-alpine
+
 LABEL maintainer="itsupport@gmail.com"
-ADD target/project-data-provider-0.0.1-SNAPSHOT.jar project-data-provider-0.0.1-SNAPSHOT.jar
-ENTRYPOINT ["java", "-jar", "project-data-provider-0.0.1-SNAPSHOT.jar"]
+
+# 複製 JAR 檔案並改名，方便管理
+ADD target/project-data-provider-0.0.1-SNAPSHOT.jar app.jar
+
 EXPOSE 8090
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

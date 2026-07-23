@@ -1,3 +1,61 @@
+# services:
+#   postgres:
+#     image: postgres:15
+#     container_name: postgres-container
+#     environment:
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: admin1234
+#       POSTGRES_DB: final_project_db
+#       PGDATA: /var/lib/postgresql/data/pgdata15
+#     networks:
+#       - bootcamp-network
+#     ports:
+#       - "5532:5432"
+#     volumes:
+#       - "./pgdata:/var/lib/postgresql/data/pgdata"
+
+#   redis:
+#     image: redis:7
+#     container_name: redis-container
+#     networks:
+#       - bootcamp-network
+#     ports:
+#       - "6479:6379"
+#     volumes:
+#       - "./redis_data:/data"
+
+#   data-provider-app:
+#     image: project-data-provider:0.0.1
+#     container_name: data-provider-app
+#     networks:
+#       - bootcamp-network
+#     ports:
+#       - "8100:8090"
+      
+#   stock-data-app:
+#     image: project-stock-data:0.0.1
+#     container_name: stock-data-app
+#     networks:
+#       - bootcamp-network
+#     ports:
+#       - "8101:8091"
+
+#   heatmap-ui-app:
+#     image: project-heatmap-ui:0.0.1
+#     container_name: heatmap-ui-app
+#     networks:
+#       - bootcamp-network
+#     ports:
+#       - "8102:8092"
+
+# volumes:
+#   redis_data:
+
+# networks:
+#   bootcamp-network:
+#     driver: bridge
+
+# google version as below
 services:
   postgres:
     image: postgres:15
@@ -12,7 +70,7 @@ services:
     ports:
       - "5532:5432"
     volumes:
-      - "./pgdata:/var/lib/postgresql/data/pgdata"
+      - "./pgdata:/var/lib/postgresql/data/pgdata15" # 修正掛載路徑與環境變數 PGDATA 一致
 
   redis:
     image: redis:7
@@ -30,15 +88,30 @@ services:
     networks:
       - bootcamp-network
     ports:
-      - "8100:8090"
-      
+      - "8090:8090" # 👈 統一將本機訪問端口改為 8090，與 Java 內部的 server.port 一致
+    environment:
+      - SERVER_PORT=8090
+    depends_on:
+      - redis     # 確保快取先啟動
+
   stock-data-app:
     image: project-stock-data:0.0.1
     container_name: stock-data-app
     networks:
       - bootcamp-network
     ports:
-      - "8101:8091"
+      - "8091:8091" # 👈 統一改為 8091
+    environment:
+      - SERVER_PORT=8091
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/final_project_db # 👈 容器內連線使用服務名與內部端口 5432
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=admin1234
+      - SPRING_REDIS_HOST=redis # 👈 容器內連線使用 Redis 服務名
+      - SPRING_REDIS_PORT=6379  # 👈 容器內部端口 6379
+      - DATA_PROVIDER_URL=http://data-provider-app:8090 # 👈 預留給 stock-data 呼叫中台的網址
+    depends_on:
+      - postgres
+      - redis
 
   heatmap-ui-app:
     image: project-heatmap-ui:0.0.1
@@ -46,7 +119,12 @@ services:
     networks:
       - bootcamp-network
     ports:
-      - "8102:8092"
+      - "8092:8092" # 👈 統一改為 8092
+    environment:
+      - SERVER_PORT=8092
+      - STOCK_DATA_SERVICE_URL=http://stock-data-app:8091 # 👈 前端網頁呼叫後端數據的網址
+    depends_on:
+      - stock-data-app
 
 volumes:
   redis_data:

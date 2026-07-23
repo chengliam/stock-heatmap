@@ -48,3 +48,25 @@ public interface ProfileFunction {
     }
   }
 }
+  // Grok version as below
+  // default FinProfileDTO getProfile(String symbol, String apiKey) {
+  //   MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
+  //   params.put("symbol", List.of(symbol));
+  //   params.put("token", List.of(apiKey));
+
+  //   String url = UriComponentsBuilder.newInstance().scheme("https")
+  //       .host(Finnhub.API_HOST).path("/api/v1/stock/profile2")
+  //       .queryParams(params).build().toUriString();
+
+  //   System.out.println("apikey=" + apiKey);
+  //   System.out.println("url=" + url);
+
+  //   ResponseEntity<String> response =
+  //       this.getRestTemplate().getForEntity(url, String.class);
+
+  //   System.out.println("Status Code: " + response.getStatusCode());
+  //   System.out.println("Response Body: " + response.getBody()); // ← 關鍵除錯
+
+  //   // 暫時直接拋出明確錯誤，避免複雜 DTO
+  //   throw new RuntimeException("API Call Success. Raw JSON: " + response.getBody());
+  // }

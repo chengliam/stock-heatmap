@@ -5,3 +5,4 @@ public final class Finnhub {
   public static final String VERSION_QUOTE = "api/v1";
   public static final String ENDPOINT_QUOTE = "/stock/profile2";
 }
+
